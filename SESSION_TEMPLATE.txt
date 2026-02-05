@@ -1,0 +1,16 @@
+=== INICIAR SESIÓN QWEN-OPENCLAW ===
+
+1. Activar entorno:
+   cd QwenOpenClow
+   .\venv\Scripts\Activate.ps1
+
+2. Iniciar API:
+   python main.py
+
+3. Activar modo OpenClaw con Qwen:
+   "modo OpenClaw activado. API: http://localhost:8000"
+
+4. Flujo colaborativo:
+   - Qwen planifica → yo ejecuto → actualizo API → Qwen procesa resultado
+
+⚠️ NOTA: Qwen NO tiene memoria entre sesiones. Debo proporcionar contexto cada vez.

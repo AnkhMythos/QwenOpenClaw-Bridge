@@ -1,0 +1,12 @@
+=== INICIAR SESIÓN QWEN-OPENCLAW ===
+
+1. Abrir terminal en QwenOpenClow
+2. Activar entorno:
+   .\venv\Scripts\Activate.ps1
+3. Iniciar API:
+   python main.py
+4. En Qwen, decir:
+   "modo OpenClaw activado. API: http://localhost:8000"
+
+⚠️ Qwen NO recuerda sesiones anteriores. Siempre reiniciar este flujo.
+✅ Tus datos SÍ persisten: openclaw_bridge_db.json

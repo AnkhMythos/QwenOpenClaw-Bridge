@@ -1,0 +1,112 @@
+Uso con Qwen
+Activa "modo OpenClaw" en tu prompt
+Proporciona a Qwen tu URL: https://tu-api.onrender.com
+Qwen te dará instrucciones paso a paso
+Tú ejecutas y actualizas resultados vía API
+🔌 Endpoints principales
+GET /api/v1/health — Verificar que funciona
+POST /api/v1/task — Crear tarea (Qwen llama)
+PUT /api/v1/task/{id}/result — Actualizar resultado (tú ejecutas)
+GET /api/v1/task/{id} — Consultar estado (Qwen llama)
+📚 Documentación Swagger
+Accede a /docs en tu URL para ver API interactiva
+
+
+---
+
+## 🎯 Componente 4: Ejemplo de flujo colaborativo
+
+### Paso 1: Tú despliegas la API
+```bash
+# Después de desplegar en Render/Railway
+API_URL="https://qwen-openclaw-tuuser.onrender.com"
+echo "API activa en: $API_URL"
+
+Usuario: "modo OpenClaw activado. API: https://qwen-openclaw.onrender.com"
+
+
+Qwen: "✅ Modo OpenClaw activado. Primera tarea: Analizar GitHub para Skills OpenClaw útiles.
+
+Ejecuta manualmente:
+curl -X POST https://qwen-openclaw.onrender.com/api/v1/task \
+  -H "Content-Type: application/json" \
+  -d '{
+    "task_id": "github_analysis_001",
+    "task_type": "github_analysis",
+    "prompt": "Buscar repositorios OpenClaw, LangGraph, AutoGen con Skills para Android control",
+    "context": {"search_terms": ["android-control", "scrcpy", "openclaw skills"]}
+  }'
+
+Luego ejecuta la búsqueda real en GitHub y actualiza con:
+curl -X PUT https://qwen-openclaw.onrender.com/api/v1/task/github_analysis_001/result \
+  -H "Content-Type: application/json" \
+  -d '{
+    "status": "completed",
+    "result": {"repos_encontrados": [...], "skills_relevantes": [...]}
+  }'
+
+
+  # Buscas en GitHub manualmente
+# Encuentras: github.com/openclaw/android-control
+# Actualizas API con resultados reales
+
+Qwen: "✅ Recibido. Encontré 3 Skills relevantes:
+
+1. **android-control** (openclaw/android-control) — Control vía scrcpy/ADB
+2. **browser-cdp** (openclaw/browser-cdp) — Navegación automática
+3. **mcp-human** (openclaw/mcp-human) — Integración RentAHuman.ai
+
+Próxima tarea: Clonar repositorio android-control. Ejecuta:
+curl -X POST https://qwen-openclaw.onrender.com/api/v1/task \
+  -d '{"task_id": "clone_repo_001", "task_type": "git_clone", ...}'
+
+   ¿Dónde alojar gratis? (febrero 2026)
+Plataforma
+Ventaja
+Límite
+Render.com
+Fácil, Python nativo, free tier
+Sleep después de 15 min inactividad
+Railway.app
+Muy rápido deploy, $5 free credit/mes
+Requiere tarjeta (aunque no cobra)
+Vercel
+Ideal para APIs serverless
+Mejor con Next.js/Node.js
+Cloudflare Workers
+Sin límites, muy rápido
+Requiere adaptar a Workers runtime
+GitHub Pages + Cloudflare
+100% gratis
+Solo estático (necesitas Workers para API)
+
+
+
+Flujo colaborativo REALISTA con mis limitaciones
+Como no puedo mantener conexiones WebSocket, el flujo sería:
+Tú despliegas el servidor WebSocket en tu máquina/servidor
+Tú me das la URL en el prompt:
+"modo OpenClaw activado. WebSocket: wss://tu-api.onrender.com/ws/session_123"
+Yo te doy instrucciones paso a paso
+
+
+✅ Conexión WebSocket establecida (simulada).
+Próxima acción: Ejecuta manualmente en tu terminal:
+
+curl -X POST https://tu-api.com/api/v1/task \
+  -d '{"task_id": "github_scan_001", "action": "search_github", ...}'
+
+Luego observa en tu navegador: wss://tu-api.com/dashboard
+
+
+¿Vale la pena WebSocket para tu MVP?
+Escenario
+Recomendación
+MVP inicial (analizar GitHub, ejecutar tareas puntuales)
+✅ REST + polling es suficiente y más simple
+Control en tiempo real (ver pantalla Android, logs de ejecución)
+✅ WebSocket aporta valor real
+Dashboard colaborativo (varios humanos observando al agente)
+✅ WebSocket es casi obligatorio
+Solo tú + terminal
+⚠️ Overkill — REST es más que suficiente
